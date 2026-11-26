@@ -12,6 +12,10 @@
 # enforces), server STOPPED during builds, phone never runs
 # build-release/build-* (rustc codegen LMK-kills Termux — CI owns those).
 
+[tools]
+# Project-scoped Rust toolchain (mise-installed; never global).
+rust = "stable"
+
 [tasks.check]
 description = "Iterate: cargo check (jobs auto; phone: JOBS=4)"
 run = "sh tools/cargo-run.sh check"

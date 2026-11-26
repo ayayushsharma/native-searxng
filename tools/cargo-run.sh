@@ -10,6 +10,10 @@
 # Usage: sh tools/cargo-run.sh <check|test|build> [extra cargo args...]
 set -u
 LOCK="target/.cargo-lock"
+# Fresh clone: target/ may not exist yet, and `mkdir` cannot create the
+# lock atomically through a missing parent. Create the parent only (never
+# the lock itself — that would defeat the mutex).
+mkdir -p target 2>/dev/null
 if ! mkdir "$LOCK" 2>/dev/null; then
   echo "cargo-run: another cargo holds $LOCK (one at a time). rm -rf it if stale." >&2
   exit 1
